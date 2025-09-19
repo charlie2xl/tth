@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8 /">
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Frequently Asked Questions</title>
+        <style>
+            * {box-sizing: border-box; margin: 0; padding: 0;}
+            body { font-family: arial, san-serif; background: #022fa0; color: 111; padding: 2rem;}
+
+            .faq { max-width: 800px; margin: 0 auto;}
+            .faq h2 {
+                font-size: 2rem;
+                margin-bottom: 1.5rem;
+                color: #f5eaea;
+                text-align: center;
+            }
+            .faq-item {
+                background: #fff;
+                border-radius: 8px;
+                box-shadow: 0 4px 10px rgba(16, 24, 40, 0.06);
+                margin-bottom: 0.9rem;
+                overflow: visible;    
+            }
+            .faq-question {
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+                align-self: center;
+                padding: 1rem;
+                border: 0;
+                background: transparent;
+                font-size: 1rem;
+                cursor: pointer;
+                text-align: left;
+            }
+            .faq-answer {
+                max-height: o;
+                overflow: hidden;
+                transition: max-height 0.35s ease;
+                background: #fafafa;
+                padding: 0 1rem;
+                border-top: 1px solid rgba(16, 24, 40, 0.06);
+
+            }
+            .faq-answer p {
+                padding: 0.9rem 0;
+                line-height: 1,5;
+            }
+        </style>
+    </head>
+    <body>
+       
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Topflippa's Hub</h2>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="project.html">Portfolio</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+            </ul>
+        </nav>
+    </header>
+        <div class="faq">
+            <h2>Freaquently Asked Questions</h2>
+
+            <div class="faq-item">
+            <button class="faq-question" aria-expanded="false"
+                aria-controls="a1">What technologies do you use?</button>
+                <div id="a1" class="faq-answer"><p>I mainly use HTML, CSS and JavaScript. I'm also Learning Python, AI, ML and Cybersecurity.</p></div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" aria-expanded="false"
+            aria-controls="a2">Can i collaborate with you as a team? </button>
+            <div id="a2" class="faq-answer"><p>Absolutely, I enjoy working with others on open-sourse and learning projects.
+                You can connect with me via my social media handles.</p></div>
+        </div>
+         
+        <div class="faq-item">
+            <button class="faq-question" aria-expanded="false"
+            aria-controls="a3">How much does youe services cost?</button>
+            <div id="a3" class="faq-answer"><p>Our pricing differs based on project scope, complexity and duration.
+                We offer competitive and flexible rate, contact us for a customized quote.
+            </p></div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" aria-expanded="false"
+            aria-controls="a4">Do you work with businesses globally?</button>
+            <div id="a4" class="faq-answer"><p>Yes Topflippa's Hub serves and delivers exceptional digital solutions to clients worldwide regardless of your location</p>
+         </div>
+        </div>
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                console.log('JS Loaded (FAQ script)');
+
+                const faqItems = Array.from(document.querySelectorAll('.faq-item'));
+                const questions = document.querySelectorAll('.faq-question');
+
+                console.log('FAQ count:', questions.length);
+
+                questions.forEach(btn => {
+                    btn.addEventListener('click', () =>{
+                        const item = btn.closest('.faq-item');
+                        const answer = item.querySelector('.faq-answer');
+                        const isOpen = item.classList.contains('open');
+
+                        // close others
+                        faqItems.forEach(i => {
+                            if (i !== item) {
+                                i.classList.remove('open');
+                                i.querySelector('.faq-answer').style.maxHeight = null;
+                                i.querySelector('.faq-question'). setAttribute('aria-expanded', 'false');
+                            }
+                        });
+                        // Toggle clicked one
+                        if (isOpen) {
+                            item.classList.remove('open');
+                            answer.style.maxHeight = null;
+                            btn.setAttribute('aria-expanded','false');
+                        } else {
+                            item.classList.add('open');
+                            // set to scrollHeight to animate open
+                            answer.style.maxHeight = answer.scrollHeight + 'px';
+                            btn.setAttribute('aria-expanded', 'true');
+                        }
+                    });
+                });
+                // keep heights correct on window resize if something is open
+                window.addEventListener('resize', () => {
+                    document.querySelectorAll('.faq-item.open .faq-answer'). forEach(a => {
+                     a.style.maxHeight = a.scrollHeight + 'px';
+                    }); 
+                });
+            });
+        </script>
+<h2>Contact Us</h2>
+            <p>If you have any questions or would like to learn more about our services, please feel free to reach out. We look forward to collaborating with you!</p>
+            <a href="contact.html" class="btn">Get in Touch</a>
+
+    </body>
+    <section class="testimonials">
+            <h2>What Our Clients Say</h2>
+            <div class="testimonial">
+                <p>"Topflippa's Hub transformed our online presence. Their expertise is unmatched!"</p>
+                <h4>- Alex P.</h4>
+            </div>
+            <div class="testimonial">
+                <p>"The app they developed for us has revolutionized our business operations."</p>
+                <h4>- Jamie L.</h4>
+            </div>
+            <div class="testimonial">
+                <p>"Their AI solutions have significantly improved our efficiency and decision-making."</p>
+                <h4>- Morgan S.</h4>
+            </div>
+        </section>
+</html>
